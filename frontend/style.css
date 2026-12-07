@@ -32,3 +32,48 @@ button {
 }
 button:disabled { background-color: #334155; color: #64748b; cursor: not-allowed; }
 .secondary-btn { background: transparent; border: 1px solid #475569; color: #cbd5e1; }
+/* --- Mobile Bottom-Sheet Layout --- */
+@media (max-width: 600px) {
+    /* Push Mapbox zoom & GPS buttons below the iPhone notch / Dynamic Island */
+    .mapboxgl-ctrl-top-right {
+        top: calc(12px + env(safe-area-inset-top));
+        right: 8px;
+    }
+
+    .control-panel {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: auto;
+        border-radius: 16px 16px 0 0;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+        padding: 16px 18px calc(18px + env(safe-area-inset-bottom)) 18px;
+        transition: transform 0.25s ease;
+    }
+
+    /* Cleanly show only the SafePath title bar when minimized */
+    .control-panel.collapsed {
+        transform: translateY(calc(100% - (56px + env(safe-area-inset-bottom))));
+    }
+
+    .panel-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        margin-bottom: 12px;
+    }
+
+    button {
+        padding: 13px;
+        font-size: 0.95rem;
+    }
+
+    .mapboxgl-ctrl-bottom-left,
+    .mapboxgl-ctrl-bottom-right {
+        bottom: calc(64px + env(safe-area-inset-bottom));
+    }
+}

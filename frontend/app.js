@@ -34,6 +34,23 @@ const endDisplay = document.getElementById('end-coords');
 const routeBtn = document.getElementById('route-btn');
 const resetBtn = document.getElementById('reset-btn');
 
+// --- Mobile Bottom-Sheet Toggle ---
+const controlPanel = document.getElementById('control-panel');
+const panelToggle = document.getElementById('panel-toggle');
+const toggleIcon = document.getElementById('toggle-icon');
+
+function setPanelCollapsed(collapsed) {
+    if (!controlPanel || !toggleIcon) return;
+    controlPanel.classList.toggle('collapsed', collapsed);
+    toggleIcon.textContent = collapsed ? '▲ Expand' : '▼ Minimize';
+}
+
+if (panelToggle) {
+    panelToggle.addEventListener('click', () => {
+        setPanelCollapsed(!controlPanel.classList.contains('collapsed'));
+    });
+}
+
 // Click listener to set Start and End points
 map.on('click', (e) => {
     const coords = [e.lngLat.lng, e.lngLat.lat];
@@ -47,6 +64,8 @@ map.on('click', (e) => {
         endMarker = new mapboxgl.Marker({ color: '#ef4444' }).setLngLat(endPoint).addTo(map);
         endDisplay.textContent = `${coords[1].toFixed(4)}, ${coords[0].toFixed(4)}`;
         routeBtn.disabled = false;
+        // Automatically expand the drawer on mobile so "Calculate Safe Route" is ready to tap
+        setPanelCollapsed(false);
     }
 });
 
@@ -98,6 +117,8 @@ resetBtn.addEventListener('click', () => {
     endMarker = null;
     startDisplay.textContent = 'Not selected';
     endDisplay.textContent = 'Not selected';
+    document.getElementById('route-distance').textContent = '-';
+    document.getElementById('route-lit').textContent = '-';
     routeBtn.disabled = true;
 
     if (map.getLayer('safe-route')) map.removeLayer('safe-route');

@@ -3,48 +3,50 @@
 <head>
     <meta charset="utf-8">
     <title>SafePath Manchester</title>
-    <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     
     <!-- Mapbox GL JS -->
     <link href="https://api.mapbox.com/mapbox-gl-js/v3.0.0/mapbox-gl.css" rel="stylesheet">
     <script src="https://api.mapbox.com/mapbox-gl-js/v3.0.0/mapbox-gl.js"></script>
 
     <!-- External Stylesheet -->
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./style.css?v=3">
 </head>
 <body>
     <div id="map"></div>
 
-    <div class="control-panel">
+    <div class="control-panel" id="control-panel">
+    <div class="panel-header" id="panel-toggle">
         <h2>SafePath</h2>
-        <p class="subtitle">Click on map to choose Start & Destination</p>
-        
-        <div class="field">
-            <span>Start:</span>
-            <span id="start-coords" class="coord">Not selected</span>
-        </div>
-        <div class="field">
-            <span>Destination:</span>
-            <span id="end-coords" class="coord">Not selected</span>
-        </div>
-        <div class="field">
-            <span>Distance:</span>
-            <span id="route-distance" class="coord">-</span>
-        </div>
-        <div class="field">
-            <span>Well-Lit:</span>
-            <span id="route-lit" class="coord">-</span>
-        </div>
-        <button id="route-btn" disabled>Calculate Safe Route</button>
-        <button id="reset-btn" class="secondary-btn">Reset</button>
+        <span id="toggle-icon" style="color: #94a3b8; font-size: 0.85rem;">▼ Minimize</span>
+    </div>
+    <p class="subtitle">Tap map to choose Start & Destination</p>
+    
+    <div class="field">
+        <span>Start:</span>
+        <span id="start-coords" class="coord">Not selected</span>
+    </div>
+    <div class="field">
+        <span>Destination:</span>
+        <span id="end-coords" class="coord">Not selected</span>
+    </div>
+    <div class="field">
+        <span>Distance:</span>
+        <span id="route-distance" class="coord">-</span>
+    </div>
+    <div class="field">
+        <span>Well-Lit:</span>
+        <span id="route-lit" class="coord">-</span>
+    </div>
 
-        <!-- Street Lighting Heatmap Toggle -->
-        <button id="heatmap-btn" class="secondary-btn" style="margin-top: 12px;">
-            Show Street Lighting Heatmap
-        </button>
+    <button id="route-btn" disabled>Calculate Safe Route</button>
+    <button id="reset-btn" class="secondary-btn">Reset</button>
+    <button id="heatmap-btn" class="secondary-btn">Show Street Lighting Heatmap</button>
     </div>
 
     <script src="config.js"></script>
-    <script src="app.js"></script>
+    <script src="app.js?v=3"></script>
 </body>
 </html>
