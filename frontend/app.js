@@ -28,6 +28,8 @@ let startPoint = null;
 let endPoint = null;
 let startMarker = null;
 let endMarker = null;
+let selectedMode = 'safe';
+let selectedProfile = 'pedestrian';
 
 const startDisplay = document.getElementById('start-coords');
 const endDisplay = document.getElementById('end-coords');
@@ -51,6 +53,34 @@ if (panelToggle) {
     });
 }
 
+// --- Route Mode & Accessibility Profile Toggles ---
+document.querySelectorAll('[data-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-mode]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedMode = btn.dataset.mode;
+        routeBtn.textContent = selectedMode === 'safe'
+            ? 'Calculate Safe Route'
+            : 'Calculate Shortest Route';
+
+        if (startPoint && endPoint) {
+            routeBtn.click();
+        }
+    });
+});
+
+document.querySelectorAll('[data-profile]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-profile]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedProfile = btn.dataset.profile;
+
+        if (startPoint && endPoint) {
+            routeBtn.click();
+        }
+    });
+});
+
 // Click listener to set Start and End points
 map.on('click', (e) => {
     const coords = [e.lngLat.lng, e.lngLat.lat];
@@ -64,12 +94,11 @@ map.on('click', (e) => {
         endMarker = new mapboxgl.Marker({ color: '#ef4444' }).setLngLat(endPoint).addTo(map);
         endDisplay.textContent = `${coords[1].toFixed(4)}, ${coords[0].toFixed(4)}`;
         routeBtn.disabled = false;
-        // Automatically expand the drawer on mobile so "Calculate Safe Route" is ready to tap
         setPanelCollapsed(false);
     }
 });
 
-// Call Python FastAPI when "Calculate Safe Route" is clicked
+// Call Python FastAPI when Calculate button is clicked
 routeBtn.addEventListener('click', async () => {
     if (!startPoint || !endPoint) return;
 
@@ -77,17 +106,32 @@ routeBtn.addEventListener('click', async () => {
         const response = await fetch(`${API_BASE}/route`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ start: startPoint, end: endPoint })
+            body: JSON.stringify({
+                start: startPoint,
+                end: endPoint,
+                mode: selectedMode,
+                profile: selectedProfile
+            })
         });
+
+        if (!response.ok) {
+            const errData = await response.json();
+            alert(errData.detail || 'No valid route found.');
+            return;
+        }
+
         const data = await response.json();
         const routeGeoJSON = data.route;
         const props = routeGeoJSON.properties;
         document.getElementById('route-distance').textContent = `${props.distance_meters} m`;
         document.getElementById('route-lit').textContent = `${props.lit_percentage}%`;
 
-        // Render or update route line on Mapbox
+        // Cyan (#38bdf8) for Safest route, Amber (#f59e0b) for Shortest route
+        const routeColor = selectedMode === 'safe' ? '#38bdf8' : '#f59e0b';
+
         if (map.getSource('safe-route')) {
             map.getSource('safe-route').setData(routeGeoJSON);
+            map.setPaintProperty('safe-route', 'line-color', routeColor);
         } else {
             map.addSource('safe-route', { type: 'geojson', data: routeGeoJSON });
             map.addLayer({
@@ -96,7 +140,7 @@ routeBtn.addEventListener('click', async () => {
                 source: 'safe-route',
                 layout: { 'line-join': 'round', 'line-cap': 'round' },
                 paint: {
-                    'line-color': '#38bdf8',
+                    'line-color': routeColor,
                     'line-width': 5
                 }
             });

@@ -14,10 +14,58 @@ body { margin: 0; padding: 0; font-family: system-ui, sans-serif; color: #f8fafc
     z-index: 10;
 }
 
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+#toggle-icon {
+    display: none;
+}
 .control-panel h2 { margin: 0 0 4px 0; color: #38bdf8; font-size: 1.25rem; }
 .subtitle { margin: 0 0 14px 0; font-size: 0.8rem; color: #94a3b8; }
 .field { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 8px; }
 .coord { color: #cbd5e1; font-family: monospace; }
+
+.toggle-group {
+    margin: 10px 0;
+}
+
+.toggle-label {
+    display: block;
+    font-size: 0.78rem;
+    color: #94a3b8;
+    margin-bottom: 5px;
+}
+
+.segmented-control {
+    display: flex;
+    gap: 6px;
+}
+
+.seg-btn {
+    flex: 1;
+    margin-top: 0;
+    padding: 8px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: #94a3b8;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.seg-btn.active {
+    background: #0284c7;
+    border-color: #38bdf8;
+    color: #ffffff;
+}
+
+/* Amber highlight when Shortest mode is selected */
+.seg-btn.active[data-mode="shortest"] {
+    background: #d97706;
+    border-color: #fbbf24;
+    color: #ffffff;
+}
 
 button {
     width: 100%;
@@ -32,9 +80,13 @@ button {
 }
 button:disabled { background-color: #334155; color: #64748b; cursor: not-allowed; }
 .secondary-btn { background: transparent; border: 1px solid #475569; color: #cbd5e1; }
+
 /* --- Mobile Bottom-Sheet Layout --- */
 @media (max-width: 600px) {
     /* Push Mapbox zoom & GPS buttons below the iPhone notch / Dynamic Island */
+    #toggle-icon {
+        display: inline;
+    }
     .mapboxgl-ctrl-top-right {
         top: calc(12px + env(safe-area-inset-top));
         right: 8px;
@@ -60,9 +112,6 @@ button:disabled { background-color: #334155; color: #64748b; cursor: not-allowed
     }
 
     .panel-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
         cursor: pointer;
         margin-bottom: 12px;
     }
@@ -70,6 +119,11 @@ button:disabled { background-color: #334155; color: #64748b; cursor: not-allowed
     button {
         padding: 13px;
         font-size: 0.95rem;
+    }
+
+    .seg-btn {
+        padding: 10px;
+        font-size: 0.88rem;
     }
 
     .mapboxgl-ctrl-bottom-left,

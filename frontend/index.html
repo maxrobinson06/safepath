@@ -12,7 +12,7 @@
     <script src="https://api.mapbox.com/mapbox-gl-js/v3.0.0/mapbox-gl.js"></script>
 
     <!-- External Stylesheet -->
-    <link rel="stylesheet" href="./style.css?v=3">
+    <link rel="stylesheet" href="./style.css?v=5">
 </head>
 <body>
     <div id="map"></div>
@@ -40,13 +40,27 @@
         <span>Well-Lit:</span>
         <span id="route-lit" class="coord">-</span>
     </div>
+    <div class="toggle-group">
+        <label class="toggle-label">Route Priority:</label>
+        <div class="segmented-control">
+            <button type="button" class="seg-btn active" data-mode="safe">Safest</button>
+            <button type="button" class="seg-btn" data-mode="shortest">Shortest</button>
+        </div>
+    </div>
 
+    <div class="toggle-group">
+        <label class="toggle-label">Accessibility Profile:</label>
+        <div class="segmented-control">
+            <button type="button" class="seg-btn active" data-profile="pedestrian">Pedestrian</button>
+            <button type="button" class="seg-btn" data-profile="wheelchair">Wheelchair</button>
+        </div>
+    </div>
     <button id="route-btn" disabled>Calculate Safe Route</button>
     <button id="reset-btn" class="secondary-btn">Reset</button>
     <button id="heatmap-btn" class="secondary-btn">Show Street Lighting Heatmap</button>
     </div>
 
     <script src="config.js"></script>
-    <script src="app.js?v=3"></script>
+    <script src="app.js?v=4"></script>
 </body>
 </html>
